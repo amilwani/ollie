@@ -885,6 +885,84 @@ details.seemore .smbody>*{margin:0}
 .tdt{font-weight:600;color:var(--ink2)}
 .legal{margin:20px auto 0;max-width:70ch;text-align:center;line-height:1.5}
 
+/* Home workspace preview. Visual reference: VoltAgent's Notion DESIGN.md.
+   Keep this scoped to Today; lesson, practice and settings styles are unchanged. */
+#main[data-view="home"] {
+  --home-paper:#fffefc;--home-line:#e5e1da;--home-script:#37352f;
+  --home-sub:#5d5952;--home-wash:#f6f3ee;--home-tint:#f2edfa;
+  --home-focus:#5a42cc;--home-hero:#111a32;--home-hero-ink:#fffdfb;
+  --acc:var(--home-focus);--acc-soft:var(--home-tint);--acc-ink:#fff;
+  --surface:var(--home-paper);--line:var(--home-line);--sunk:var(--home-wash);
+  --ink:var(--home-script);--ink2:var(--home-sub);--muted:var(--home-sub);
+  --shadow:none;--shadow2:none;--grad:var(--home-focus);
+  color:var(--ink);gap:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #main[data-view="home"]{
+    --home-paper:#1b1c21;--home-line:#34353e;--home-script:#f3f0eb;
+    --home-sub:#c1bdc8;--home-wash:#25262d;--home-tint:#302746;
+    --home-focus:#c1afff;--home-hero:#161e36;--acc-ink:#19122c;
+  }
+}
+:root[data-theme="dark"] #main[data-view="home"] {
+  --home-paper:#1b1c21;--home-line:#34353e;--home-script:#f3f0eb;
+  --home-sub:#c1bdc8;--home-wash:#25262d;--home-tint:#302746;
+  --home-focus:#c1afff;--home-hero:#161e36;--acc-ink:#19122c;
+}
+#main[data-view="home"] .hero {
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;
+  padding:clamp(20px,4vw,44px);border-radius:22px;border:1px solid #3a4260;
+  color:var(--home-hero-ink);
+  background:radial-gradient(ellipse at 100% 0,#382c59 0%,transparent 61%),var(--home-hero);
+}
+#main[data-view="home"] .hero::after{display:none}
+#main[data-view="home"] .workspace-kicker {
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 10px;
+  background:#272d4b;border:1px solid #494867;border-radius:99px;
+  color:#ede6fa;font-size:.76rem;font-weight:600;letter-spacing:.015em;
+}
+#main[data-view="home"] .workspace-kicker::before {
+  content:"";width:7px;height:7px;border-radius:50%;background:#e3ca8c;
+}
+#main[data-view="home"] .hero h1 {
+  margin:5px 0 9px;font-size:clamp(1.9rem,4vw,3.15rem);
+  font-weight:650;line-height:1.06;letter-spacing:-.045em;
+}
+#main[data-view="home"] .hero :is(.eyebrow,.lede,.tightnote){color:#dfdcef}
+#main[data-view="home"] .hero .lede{font-size:1rem;max-width:48ch}
+#main[data-view="home"] .heroact{gap:9px;margin-top:18px}
+#main[data-view="home"] .heroact .btn{min-height:44px;border-radius:9px;box-shadow:none}
+#main[data-view="home"] .heroact .btn.primary{color:#211a3a;background:#e2d6ff;border-color:#e2d6ff}
+#main[data-view="home"] .heroact .btn:not(.primary){background:#282e4b;color:#fffdfb;border-color:#626986}
+#main[data-view="home"] .heroside{
+  display:grid;grid-template-columns:minmax(78px,110px) minmax(0,1fr);gap:14px;
+  padding:14px;border:1px solid #bcb1d1;border-radius:16px;background:#f5f0fa;color:#292437;
+  --muted:#524a61;--acc:#6650c6;--acc2:#8067c6;--sunk:#dfd6ec;
+}
+#main[data-view="home"] .ringbox{width:100%;height:auto;aspect-ratio:1}
+#main[data-view="home"] .ringbox .rmid b{font-size:clamp(1.3rem,3vw,1.9rem)}
+#main[data-view="home"] .ringbox .rmid span{font-size:.59rem;letter-spacing:.025em}
+#main[data-view="home"] .mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#main[data-view="home"] .mini div{background:#fffcff;border:1px solid #e0d8eb;border-radius:8px;padding:7px}
+#main[data-view="home"] .mini b{font-size:1.07rem;line-height:1.2}
+#main[data-view="home"] :is(.card,.upnext,.sgcard,.seemore){border-radius:14px;box-shadow:none}
+#main[data-view="home"] :is(.today,.examask,.upnext){border-color:var(--home-line)}
+#main[data-view="home"] .examask{background:var(--home-wash)}
+#main[data-view="home"] .upnext{background:var(--home-tint)}
+#main[data-view="home"] .card h2{letter-spacing:-.018em}
+#main[data-view="home"] .mod{border-radius:10px;box-shadow:none}
+#main[data-view="home"] :is(button,summary,input):focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
+#main[data-view="home"] .hero button:focus-visible{outline-color:#f5d99a}
+@media (max-width:760px){
+  #main[data-view="home"] .hero{grid-template-columns:minmax(0,1fr);gap:19px;border-radius:17px}
+  #main[data-view="home"] .heroside{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px}
+  #main[data-view="home"] .heroact .btn{max-width:100%;white-space:normal;text-align:left}
+}
+@media (max-width:360px){
+  #main[data-view="home"] .hero{padding:16px}
+  #main[data-view="home"] .heroside{grid-template-columns:66px minmax(0,1fr);gap:6px;padding:8px}
+  #main[data-view="home"] .mini div{padding:5px}
+}
 </style>
 <header class="top"><div class="topin"><button class="brand" type="button" data-act="go" data-v="home" aria-label="Ollie CISA Coach, go to home"><i aria-hidden="true"></i>Ollie <span class="brandsub">CISA Coach</span></button><nav class="nav" aria-label="Sections"></nav><span id="savechip"></span><button id="searchbtn" class="themebtn" data-act="go" data-v="search" type="button" aria-label="Search">⌕</button><button id="themebtn" class="themebtn" data-act="theme" type="button">☾</button></div></header>
 <main id="main"></main>
@@ -8370,6 +8448,7 @@ function go(v, p = null) { view = v; param = p; if (v !== "practice") quiz = qui
 function render() {
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === view));
   const m = $("#main");
+  m.dataset.view = view;
   const V = Object.assign({ home: vHome, learn: vLearn, topic: vTopic, domain: vDomain, practice: vPractice, mocks: vMocks, cards: vCards, plan: vPlan, you: vYou }, EXTRA)[view] || vHome;
   m.innerHTML = V();
   renderSaveChip();
@@ -8420,6 +8499,7 @@ function vHome() {
   ${examAsk}
   <section class="hero">
     <div>
+      <p class="workspace-kicker">Ollie study workspace</p>
       <p class="eyebrow">Week ${cw} of ${layout().length}${examKnown ? " · " + (rawLeft < 0 ? "exam date has passed" : rawLeft === 0 ? "exam day is today" : daysLeft + (daysLeft === 1 ? " day" : " days") + " to your exam") : ""}</p>
       <h1>${started ? "Welcome back." : "Let's get you exam-ready."}</h1>
       ${tight}<p class="lede">${started ? "Here's where you stand and what to do in today's 30 minutes." : "Start with a 10-question smart quiz. It shows where you stand and personalizes your plan from the first answer."}</p>
